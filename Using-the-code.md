@@ -40,3 +40,23 @@ If you do not meet the Genus requirement please refer to the [modifying the code
 ---
 
 ## Setting-up
+
+Clone the repository
+```
+git clone https://github.com/jrizxos/Approximate-Reduced-Complexity-Wallace-Multipliers
+```
+Update submodules
+```
+cd Approximate-Reduced-Complexity-Wallace-Multipliers
+```
+```
+git submodule update --init --recursive
+```
+Create the cell library file
+```
+cd code\ generation\ tools 
+```
+```
+python input_gen.py
+```
+mv inp.bin ../cppsim
