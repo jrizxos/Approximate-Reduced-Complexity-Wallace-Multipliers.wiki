@@ -69,3 +69,17 @@ cd ../cppsim
 ```
 make
 ```
+
+---
+
+## Running the code
+
+There are two main files you will need in order to run the code in it's basic form: **config.py** and **search.py**
+1. **config.py** contains configuration options and it is not executable. For basic usage only the **MODE** option needs to be tweaked. Set **MODE** to 8, 16 or 32 to select the correct preconfigured constants for 8x8, 16x16 or 32x32 ARCWMS. For example:
+```
+MODE = 8
+```
+2. After configuring the mode and saving **config.py** you can run **search.py** to start the search:
+```
+python search.py
+```
