@@ -41,22 +41,31 @@ If you do not meet the Genus requirement please refer to the [modifying the code
 
 ## Setting-up
 
-Clone the repository
+* Clone the repository:
 ```
 git clone https://github.com/jrizxos/Approximate-Reduced-Complexity-Wallace-Multipliers
 ```
-Update submodules
+* Update submodules:
 ```
 cd Approximate-Reduced-Complexity-Wallace-Multipliers
 ```
 ```
 git submodule update --init --recursive
 ```
-Create the cell library file
+* Generate library for Genus:
 ```
 cd code\ generation\ tools 
 ```
 ```
-python input_gen.py
+python libmerge.py
 ```
-mv inp.bin ../cppsim
+```
+mv gf180mcu.lib ../tcl_work_dir
+```
+* Compile evaluator:
+```
+cd ../cppsim 
+```
+```
+make
+```
