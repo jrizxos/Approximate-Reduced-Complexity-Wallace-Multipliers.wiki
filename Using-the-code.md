@@ -1,0 +1,42 @@
+## Requirements
+
+This command line program has been developed and tested on **Ubuntu 24.04**. It should run on other Ubuntu versions and Linux distributions with little to no problems, but running it on non Linux-based systems will probably require changes in the code.
+
+To run the code you need [Python 3.12.3](https://www.python.org/) installed in your system.
+For VHDL synthesis and implementation we use [Cadence Genus 21.10](https://www.cadence.com/en_US/home/tools/digital-design-and-signoff/synthesis/genus-synthesis-solution.html), it needs to be installed in your system to use this code.
+
+To check whether or not you meet the Python requirement run on your command line:
+```
+python --version
+```
+
+You should get the following output:
+```
+Python 3.12.3
+```
+
+To check whether or not you meet the Genus requirement run on your command line:
+```
+genus -version
+```
+
+You should get the following output:
+```
+Program Name: Genus(TM) Synthesis Solution, Version: 21.10-p002_1
+@(#)CDS: SYNTECH 21.10-p002_1 () Jul 22 2021 09:58:22 ( )
+@(#)CDS: SGN 21.10-d001 (04-May-2021) (64 bit executable, TkQt5.9.0)
+@(#)CDS: STYLUS 21.10-d047_1 (05/13/2021 09:09 PDT)
+@(#)CDS: AAE 21.10-p008
+@(#)CDS: Ext/IQuantus 20.12-s510
+@(#)CDS: humroute 21.11-s005
+@(#)CDS: preRoute 21.10-p003
+@(#)CDS: halo 20.10-d002
+@(#)CDS: ncprot 19.09-s005
+```
+(You can ignore the warnings: "OS does not appear to be a Cadence supported Linux configuration" and "This build will expire on...")
+
+If you do not meet the Genus requirement please refer to the [modifying the code page](https://github.com/jrizxos/Approximate-Reduced-Complexity-Wallace-Multipliers/wiki/modifying-the-code) of this wiki.
+
+---
+
+## Setting-up
