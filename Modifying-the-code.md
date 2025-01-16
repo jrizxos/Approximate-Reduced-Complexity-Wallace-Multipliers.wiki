@@ -8,10 +8,10 @@ Changing the parameters for the GA to work with 8x8, 16x16 or 32x32 multiplicati
 * CLD_N : number of children to make (line 12)
 * GEN_N : max number of generations allowed (line 13)
 * MUT_P : probability of mutation (line 14)
-* MAX_PROC = 3 : max number of processes to run, keep in mind your tool might not allow too many process instances to run at the same time, you want this numuber to be less or equal to that
-* PROC_TIM : max seconds to wait for a process, remember the more processes you allow the slower they are going to run (system dependent) this can cause this program to crash because it can't distinguish between it's children running slow or having gotten stuck
-* TCL_DEBUG : set to true if you want TCL script output
-* EVL_DEBUG : set to true if you want evolution debug output
+* MAX_PROC : max number of processes to run, keep in mind your tool might not allow too many process instances to run at the same time, you want this numuber to be less or equal to that (line 150)
+* PROC_TIM : max seconds to wait for a process, remember the more processes you allow the slower they are going to run (system dependent) this can cause this program to crash because it can't distinguish between it's children running slow or having gotten stuck (line 154)
+* TCL_DEBUG : set to true if you want TCL script output (line 158)
+* EVL_DEBUG : set to true if you want evolution debug output (line 159)
 
 # Adding a new multiplication size ARCWM
 To add a new multiplication size ARCWM you need to follow these steps:
