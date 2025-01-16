@@ -69,6 +69,7 @@ This will produce the two min ARCWMs and the RCWM and evaluate them. The min ARC
 > * AREA_LIM = AREA_LIM_X
 > * TIME_LIM = TIME_LIM_X
 > * POW_LIM = POW_LIM_X
+
 After completing the steps above you are ready to run [search.py](https://github.com/jrizxos/Approximate-Reduced-Complexity-Wallace-Multipliers/blob/main/search.py) (using the initially given main). Allow the program to run for 100 generations and get your results from pareto.json. In case of errors you can set the *TCL_DEBUG* and *EVL_DEBUG* (lines [158 and 159](https://github.com/jrizxos/Approximate-Reduced-Complexity-Wallace-Multipliers/blob/c2450b331c77e3ba3942966093e65b35e40f5ad2/config.py#L158) of **config.py**) to true in order to debug. Also you could set *MAX_PROC* to 1 in order to get clearer messages from Genus. For example:
 ```
 TCL_DEBUG = True
