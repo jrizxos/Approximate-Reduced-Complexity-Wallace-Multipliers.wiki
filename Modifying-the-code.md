@@ -13,6 +13,8 @@ Changing the parameters for the GA to work with 8x8, 16x16 or 32x32 multiplicati
 * TCL_DEBUG : set to true if you want TCL script output (line 158)
 * EVL_DEBUG : set to true if you want evolution debug output (line 159)
 
+---
+
 # Adding a new multiplication size ARCWM
 To add a new multiplication size ARCWM you need to follow these steps:
 1. create the VHDL version of the RCWM for your multiplication size, in a similar manner as the existing [VHDL files](https://github.com/jrizxos/Approximate-Reduced-Complexity-Wallace-Multipliers/tree/main/tcl_work_dir/vhdl), the required new files are:
@@ -26,8 +28,23 @@ To add a new multiplication size ARCWM you need to follow these steps:
 > * the read_hdl command to include the new VHDL files instead of the existing axc_wallace_8.vhd, in_reg_8.vhd, main_8.vhd and out_reg_8.vhd 
 > * the vcd design command to contain the top module of your main_X.vhd (for example "vcd design:main_X")
 > * the create_clock command to set a period close but smaller than the RCWM of size X, to get that period initially set the -period to 1 (nanoseconds) and synthesize the RCWM using this TCL script. The total slack you get from the timing report needs to be subtracted from 1000 (picoseconds) and divided by 1000 (to get nanoseconds) this way you are going to get the optimal clock for the RCWM, set the create_clock -period argument to that or a slightly smaller value (-4 ns for example).
+5. create the evaluator c++ code as described in [Cpp functional simulator](https://github.com/jrizxos/Approximate-Reduced-Complexity-Wallace-Multipliers/wiki/6.-Cpp-functional-simulator#creating-your-own-evaluator). The new files you will need are:
+> * evaluatorX.cpp similar to [evaluator16.cpp](https://github.com/jrizxos/Approximate-Reduced-Complexity-Wallace-Multipliers/blob/main/cppsim/evaluator16.cpp) but alter the function that is called for approximate multiplication.
+> * evaluatorX.h similar to [evaluator8.h](https://github.com/jrizxos/Approximate-Reduced-Complexity-Wallace-Multipliers/blob/main/cppsim/evaluator8.h) but alter the VAR_NUM_X TEST_INP_X and include mulX.h
+> * mulX.cpp this file contains code for an approximate multiplication function
+> * mulX.h similar to [mul8.h](https://github.com/jrizxos/Approximate-Reduced-Complexity-Wallace-Multipliers/blob/main/cppsim/mul8.h) but alter the function definition
+6. set the VAR_N_X constant in [config.py](https://github.com/jrizxos/Approximate-Reduced-Complexity-Wallace-Multipliers/blob/main/config.py), it's value should be the number of Full Adders inside your axc_wallace_X.vhd.
+. Using your new TCL file and VHDL code you can start with evaluating the minimum and maximum values for the NSGA-II to do that you need to run search.py with the following main:
+```
+if __name__ == '__main__':
+   
+```
+
+---
 
 # Adding a new AFA
+
+---
 
 # Changing the evaluation method
 
