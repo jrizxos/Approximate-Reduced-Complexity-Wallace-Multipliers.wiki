@@ -1,4 +1,17 @@
-To modify this project entails either adding a multiplier of multiplication size different to 8x8, 16x16 and 32x32 or changing the evaluation method. Note that doing either requires a deep understanding of the code in this repository.
+To modify this project entails either adding a multiplier of multiplication size different to 8x8, 16x16 and 32x32, changing the GA parameters or changing the evaluation method. Note that adding a new multiplication size ARCWM or changing the evaluation method requires a deep understanding of the code in this repository.
+
+# Changing the GA parameters
+Changing the parameters for the GA to work with 8x8, 16x16 or 32x32 multiplication sizes is really simple. You can do that by altering the constant values inside [config.py](https://github.com/jrizxos/Approximate-Reduced-Complexity-Wallace-Multipliers/blob/main/config.py). These values are:
+* random.seed() : seed for random, set it to get the same results every time (line 3)
+* POP_N : number of individuals in population (line 10)
+* BST_N : number of best individuals to select (line 11)
+* CLD_N : number of children to make (line 12)
+* GEN_N : max number of generations allowed (line 13)
+* MUT_P : probability of mutation (line 14)
+* MAX_PROC = 3 : max number of processes to run, keep in mind your tool might not allow too many process instances to run at the same time, you want this numuber to be less or equal to that
+* PROC_TIM : max seconds to wait for a process, remember the more processes you allow the slower they are going to run (system dependent) this can cause this program to crash because it can't distinguish between it's children running slow or having gotten stuck
+* TCL_DEBUG : set to true if you want TCL script output
+* EVL_DEBUG : set to true if you want evolution debug output
 
 # Adding a new multiplication size ARCWM
 To add a new multiplication size ARCWM you need to follow these steps:
@@ -8,13 +21,23 @@ To add a new multiplication size ARCWM you need to follow these steps:
 > * axc_wallace_X the wallace multiplier model.
 > * main_X this file contains the high level structure of the input/output registers the wallace multiplier and an adder.
 2. verify your VHDL code.
-3. 
+3. add the new files into the [VHDL directory](https://github.com/jrizxos/Approximate-Reduced-Complexity-Wallace-Multipliers/tree/main/tcl_work_dir/vhdl).
+4. create a new TCL file main_X.tcl under [tcl_work_dir](https://github.com/jrizxos/Approximate-Reduced-Complexity-Wallace-Multipliers/tree/main/tcl_work_dir), for this you mainly need to copy [main_8.tcl](https://github.com/jrizxos/Approximate-Reduced-Complexity-Wallace-Multipliers/blob/main/tcl_work_dir/main_8.tcl) and change:
+> * the read_hdl command to include the new VHDL files instead of the existing axc_wallace_8.vhd, in_reg_8.vhd, main_8.vhd and out_reg_8.vhd 
+> * the vcd design command to contain the top module of your main_X.vhd (for example "vcd design:main_X")
+> * the create_clock command to set a period close but smaller than the RCWM of size X, to get that period initially set the -period to 1 (nanoseconds) and synthesize the RCWM using this TCL script. The total slack you get from the timing report needs to be subtracted from 1000 (picoseconds) and divided by 1000 (to get nanoseconds) this way you are going to get the optimal clock for the RCWM, set the create_clock -period argument to that or a slightly smaller value (-4 ns for example).
 
 # Adding a new AFA
 
 # Changing the evaluation method
 
-## Generate new test input vectors for evaluator:
+## Changing the synthesis program
+
+## Changing the synthesis library
+
+## Changing the Accuracy evaluation
+
+## Generating new test input vectors for evaluator:
 Modify \code generation tools\input_gen.py accordingly, then run:
 ```
 cd code\ generation\ tools 
