@@ -78,11 +78,8 @@ EVL_DEBUG = True
 
 ---
 
-# Adding a new AFA
-
----
-
 # Changing the evaluation method
+Changing the evaluation method entails changing how an ARCWM is evaluated, this is done either by changing how accuracy is calculated or by changing the area, delay and power calculation with a different synthesis program and/or a different synthesis library.
 
 ## Changing the synthesis program
 
