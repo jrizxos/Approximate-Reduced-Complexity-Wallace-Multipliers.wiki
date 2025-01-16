@@ -30,11 +30,24 @@ To add a new multiplication size ARCWM you need to follow these steps:
 > * the create_clock command to set a period close but smaller than the RCWM of size X, to get that period initially set the -period to 1 (nanoseconds) and synthesize the RCWM using this TCL script. The total slack you get from the timing report needs to be subtracted from 1000 (picoseconds) and divided by 1000 (to get nanoseconds) this way you are going to get the optimal clock for the RCWM, set the create_clock -period argument to that or a slightly smaller value (-4 ns for example).
 5. create the evaluator c++ code as described in [Cpp functional simulator](https://github.com/jrizxos/Approximate-Reduced-Complexity-Wallace-Multipliers/wiki/6.-Cpp-functional-simulator#creating-your-own-evaluator). The new files you will need are:
 > * evaluatorX.cpp similar to [evaluator16.cpp](https://github.com/jrizxos/Approximate-Reduced-Complexity-Wallace-Multipliers/blob/main/cppsim/evaluator16.cpp) but alter the function that is called for approximate multiplication.
-> * evaluatorX.h similar to [evaluator8.h](https://github.com/jrizxos/Approximate-Reduced-Complexity-Wallace-Multipliers/blob/main/cppsim/evaluator8.h) but alter the VAR_NUM_X TEST_INP_X and include mulX.h
-> * mulX.cpp this file contains code for an approximate multiplication function
-> * mulX.h similar to [mul8.h](https://github.com/jrizxos/Approximate-Reduced-Complexity-Wallace-Multipliers/blob/main/cppsim/mul8.h) but alter the function definition
-6. set the VAR_N_X constant in [config.py](https://github.com/jrizxos/Approximate-Reduced-Complexity-Wallace-Multipliers/blob/main/config.py), it's value should be the number of Full Adders inside your axc_wallace_X.vhd.
-. Using your new TCL file and VHDL code you can start with evaluating the minimum and maximum values for the NSGA-II to do that you need to run search.py with the following main:
+> * evaluatorX.h similar to [evaluator8.h](https://github.com/jrizxos/Approximate-Reduced-Complexity-Wallace-Multipliers/blob/main/cppsim/evaluator8.h) but alter the VAR_NUM_X TEST_INP_X and include mulX.h.
+> * mulX.cpp this file contains code for your approximate multiplication function, use [cpp_gen.py](https://github.com/jrizxos/Approximate-Reduced-Complexity-Wallace-Multipliers/blob/main/code%20generation%20tools/cpp_gen.py)
+> * mulX.h similar to [mul8.h](https://github.com/jrizxos/Approximate-Reduced-Complexity-Wallace-Multipliers/blob/main/cppsim/mul8.h) but alter the function definition.
+6. as you use [cpp_gen.py](https://github.com/jrizxos/Approximate-Reduced-Complexity-Wallace-Multipliers/blob/main/code%20generation%20tools/cpp_gen.py) to make mulX.cpp, copy the printed output ADDER_MAP into [config.py](https://github.com/jrizxos/Approximate-Reduced-Complexity-Wallace-Multipliers/blob/main/config.py) as ADDER_MAP_X.
+7. edit [Makefile](https://github.com/jrizxos/Approximate-Reduced-Complexity-Wallace-Multipliers/blob/main/cppsim/Makefile) to add the compile command for your evaluator.
+8. in [config.py](https://github.com/jrizxos/Approximate-Reduced-Complexity-Wallace-Multipliers/blob/main/config.py) set the following constants:
+> * VAR_N_X : it's value should be the number of Full Adders inside your axc_wallace_X.vhd.
+> * MAIN_SCR_X : "main_X.tcl"
+> * MAIN_RTL_X : "axc_wallace_X.vhd"
+> * MAIN_EVAL_X : "evaluatorX"
+> * CLOCK_X : the create_clock -period argument multiplied by 1000.
+9. You can either add the above as preconfigured constants and also add elif blocks that set those to the corresponding parameter constants or set the parameter constants dierectly:
+> * VAR_N = VAR_N_X 
+> * MAIN_SCR = MAIN_SCR_X 
+> * MAIN_RTL = MAIN_RTL_X 
+> * MAIN_EVAL = MAIN_EVAL_X 
+> * CLOCK = CLOCK_X 
+10. Using your new TCL file and VHDL code you can start with evaluating the minimum and maximum values for the NSGA-II to do that you need to run search.py with the following main:
 ```
 if __name__ == '__main__':
    
