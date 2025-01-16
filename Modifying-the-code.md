@@ -47,10 +47,32 @@ To add a new multiplication size ARCWM you need to follow these steps:
 > * MAIN_RTL = MAIN_RTL_X 
 > * MAIN_EVAL = MAIN_EVAL_X 
 > * CLOCK = CLOCK_X 
-10. Using your new TCL file and VHDL code you can start with evaluating the minimum and maximum values for the NSGA-II to do that you need to run search.py with the following main:
+10. Using your new TCL file and VHDL code you can start with evaluating the minimum and maximum values for the NSGA-II to do that you need to run [search.py](https://github.com/jrizxos/Approximate-Reduced-Complexity-Wallace-Multipliers/blob/main/search.py) with the following main:
 ```
 if __name__ == '__main__':
-   
+   TREE_ROOT = load_tree()
+   IUT = [individual([0 for x in range(VAR_NUM)], "exact_X"),
+          individual([14 for x in range(VAR_NUM)], "min_1_X"),
+          individual([23 for x in range(VAR_NUM)], "min_2_X")]
+   run_static(IUT, TREE_ROOT)
+```
+This will produce the two min ARCWMs and the RCWM and evaluate them. The min ARCWMs are the smallest because approximate full adders 14 and 23 are just wires, thus they take up the least amount of resources. After finishing search.py will have produced highscores.json with just these three ARCWMs inside.
+11. using the values from highscores.json set the following constants in [config.py](https://github.com/jrizxos/Approximate-Reduced-Complexity-Wallace-Multipliers/blob/main/config.py):
+> * EXACT_X : exact multiplier results a dictionary with keys 'mae', 'area', 'time', 'power' and values the values from highscores.json for exact_X.
+> * MAE_LIM_X : crowding distance MAE limits set to the min("min_1_X"."mae", "min_2_X"."mae")
+> * AREA_LIM_X : crowding distance area limits set to the min("min_1_X"."area", "min_2_X"."area")
+> * TIME_LIM_X : crowding distance time limits set to the min("min_1_X"."time", "min_2_X"."time")
+> * POW_LIM_X : crowding distance power limits set to the min("min_1_X"."power", "min_2_X"."power")
+12. Finally also set the parameter constants to their corresponding preconfigured constants, optionally with the elif block:
+> * EXACT = EXACT_X
+> * MAE_LIM = MAE_LIM_X
+> * AREA_LIM = AREA_LIM_X
+> * TIME_LIM = TIME_LIM_X
+> * POW_LIM = POW_LIM_X
+After completing the steps above you are ready to run [search.py](https://github.com/jrizxos/Approximate-Reduced-Complexity-Wallace-Multipliers/blob/main/search.py) (using the initially given main). Allow the program to run for 100 generations and get your results from pareto.json. In case of errors you can set the *TCL_DEBUG* and *EVL_DEBUG* (lines [158 and 159](https://github.com/jrizxos/Approximate-Reduced-Complexity-Wallace-Multipliers/blob/c2450b331c77e3ba3942966093e65b35e40f5ad2/config.py#L158) of **config.py**) to true in order to debug. Also you could set *MAX_PROC* to 1 in order to get clearer messages from Genus. For example:
+```
+TCL_DEBUG = True
+EVL_DEBUG = True
 ```
 
 ---
