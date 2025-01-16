@@ -1,0 +1,13 @@
+The [score_tree.py](https://github.com/jrizxos/Approximate-Reduced-Complexity-Wallace-Multipliers/blob/main/score_tree.py) module is a simple search tree data structure, used to quickly assert if an individual has been evaluated in the past and skip its evaluation.
+It operates using a Node class, with one Node as the TREE_ROOT and others as children. Each Node can hold a variable value and have other Nodes as children. The root is at depth 0, children at depth 1 hold the first variable value for the individuals stored in the tree, children at depth 2 hold the second, etc until depth VAR_N which is the number of values per individual (defined at [config.py](https://github.com/jrizxos/Approximate-Reduced-Complexity-Wallace-Multipliers/blob/main/config.py)). Children at depth VAR_N have their Node.leaf set to true as they are the leafs of the tree. An individual is placed in the tree as a path from the root to a leaf . At each depth a new Node is placed only if the Node with the value for that depth does not already exist. So each unique possible path on the tree corresponds to a unique individual stored on the tree.
+
+The provided methods are:
+- **find_individual**: finds an idividual on the tree, returns none if it does not exist or the individual if it exists, **complexity: O(VAR_N)**
+- **evaluated_individual**: finds an individual on the tree and asserts if it was evaluated, returns true or false, **complexity: O(VAR_N)**
+- **place_individual**: places a new individual on the tree, **complexity: O(VAR_N)**
+- **load_tree**: loads a tree from a .json file created by *search.py*, returns an empty root if the file does not exist or is empty, **complexity: O(M*VAR_N)** (for M individuals loaded)
+- **store_tree**: stores all the individuals on a tree at a .json file, **complexity: O(10^VAR_N + Μ*VAR_N)** (for M individuals stored, 10^VAR_N is the maximum amount of vertexes in the tree, each vertex has only one edge, it is unlikely that a score tree will ever have all 10^VAR_N vertexes under normal operation)
+- **load_raw**: loads a the individuals from a .json file created by *search.py* as a list (instead of a tree), **complexity: O(M)** (for M individuals loaded)
+- **store_raw**: stores a list of individuals in a .json file, **complexity: O(M)** (for M individuals stored)
+
+For more info see documentation in [score_tree.py](https://github.com/jrizxos/Approximate-Reduced-Complexity-Wallace-Multipliers/blob/main/score_tree.py).
