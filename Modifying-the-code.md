@@ -16,7 +16,7 @@ Changing the parameters for the GA to work with 8x8, 16x16 or 32x32 multiplicati
 ---
 
 # Adding a new multiplication size ARCWM
-To add a new multiplication size ARCWM you need to follow these steps:
+For this section X represents the new multiplication size. X could be NxN where N is an integer in the range [2,32], or NxM where M is an integer in the range [2,32] different to M. In the case where you want to make an NxM multiplier you need to be careful in the design of the RCWM and of the c++ evaluator. The rest of the pipeline should work fine just like in the NxN case. Also keep in mind that for ARCWMs the NxM multiplier is not equivalent to the MxN. To add a new multiplication size ARCWM you need to follow these steps:
 1. create the VHDL version of the RCWM for your multiplication size, in a similar manner as the existing [VHDL files](https://github.com/jrizxos/Approximate-Reduced-Complexity-Wallace-Multipliers/tree/main/tcl_work_dir/vhdl), the required new files are:
 > * in_reg_X (where X is your multiplication size) a simple register for all the input sizes you need.
 > * out_reg_X same as in_reg_X but with the required amount of bits that the output has.
@@ -82,6 +82,16 @@ EVL_DEBUG = True
 Changing the evaluation method entails changing how an ARCWM is evaluated, this is done either by changing how accuracy is calculated or by changing the area, delay and power calculation with a different synthesis program and/or a different synthesis library.
 
 ## Changing the synthesis program
+Changing the synthesis program should be a simple process as long as that program is callable via the command line and supports TCL scripts or some form of automated scripting of the synthesis process. What you need is:
+1. a TCL script, that in runtime will be placed in the directory tcl_work_dir/temp/name/ (where name is the name of the individual), or some other way to tell the program to:
+> * read the VHDL files from tcl_work_dir/temp/name/vhdl 
+> * elaborate the RTL
+> * set a clock constraint (for the period see [main_8.tcl](https://github.com/jrizxos/Approximate-Reduced-Complexity-Wallace-Multipliers/blob/main/tcl_work_dir/main_8.tcl), [main_16.tcl](https://github.com/jrizxos/Approximate-Reduced-Complexity-Wallace-Multipliers/blob/main/tcl_work_dir/main_16.tcl) or [main_32.tcl](https://github.com/jrizxos/Approximate-Reduced-Complexity-Wallace-Multipliers/blob/main/tcl_work_dir/main_32.tcl) depending on the multiplication size)
+> * synthesize, optimize and route the design with as high effort as you desire
+> * report area, timing and power for the synthesized design at tcl_work_dir/tcl_out/name/
+
+See [main_8.tcl](https://github.com/jrizxos/Approximate-Reduced-Complexity-Wallace-Multipliers/blob/main/tcl_work_dir/main_8.tcl), [main_16.tcl](https://github.com/jrizxos/Approximate-Reduced-Complexity-Wallace-Multipliers/blob/main/tcl_work_dir/main_16.tcl) and [main_32.tcl](https://github.com/jrizxos/Approximate-Reduced-Complexity-Wallace-Multipliers/blob/main/tcl_work_dir/main_32.tcl) to get the exact flow that the script must have.
+
 
 ## Changing the synthesis library
 
