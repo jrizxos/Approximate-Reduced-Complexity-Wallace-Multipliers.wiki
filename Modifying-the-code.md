@@ -110,6 +110,7 @@ Changing the synthesis program should be a simple process as long as that progra
 1. a TCL script, that in runtime will be placed in the directory tcl_work_dir/temp/name/ (where name is the name of the individual), or some other way to tell the program to:
 
 > * read the VHDL files from tcl_work_dir/temp/name/vhdl 
+> * load the synthesis library from tcl_work_dir/gf180mcu.lib (if you need to use a different library see below)
 > * elaborate the RTL
 > * set a clock constraint (for the period see [main_8.tcl](https://github.com/jrizxos/Approximate-Reduced-Complexity-Wallace-Multipliers/blob/main/tcl_work_dir/main_8.tcl), [main_16.tcl](https://github.com/jrizxos/Approximate-Reduced-Complexity-Wallace-Multipliers/blob/main/tcl_work_dir/main_16.tcl) or [main_32.tcl](https://github.com/jrizxos/Approximate-Reduced-Complexity-Wallace-Multipliers/blob/main/tcl_work_dir/main_32.tcl) depending on the multiplication size)
 > * synthesize, optimize and route the design with as high effort as you desire
@@ -132,9 +133,17 @@ After completing the steps above you should be able to run this pipeline using a
 
 ## Changing the synthesis library
 
+Changing the synthesis library for Genus is as simple as placing the library file within tcl_work_dir/ and changin the TCL scripts [main_8.tcl](https://github.com/jrizxos/Approximate-Reduced-Complexity-Wallace-Multipliers/blob/main/tcl_work_dir/main_8.tcl), [main_16.tcl](https://github.com/jrizxos/Approximate-Reduced-Complexity-Wallace-Multipliers/blob/main/tcl_work_dir/main_16.tcl) and [main_32.tcl](https://github.com/jrizxos/Approximate-Reduced-Complexity-Wallace-Multipliers/blob/main/tcl_work_dir/main_32.tcl) to load the new library with the read_lib command. In the case where your library is separated into multiple files (as is the case for the gf180mcu-pdk library we use) you will need to merge them into one, as Genus requires that the library in its entirety included within one file. Check [libmerge.py](https://github.com/jrizxos/Approximate-Reduced-Complexity-Wallace-Multipliers/blob/main/code%20generation%20tools/libmerge.py) to see the process of how this is done and create your own script to do that, or do it manually if the number of files is small.
+
 ## Changing the Accuracy evaluation
 
+Changing the Accuracy evaluation from MAE to some different metric requires creating a new c++ evaluator as described in [Cpp functional simulator](https://github.com/jrizxos/Approximate-Reduced-Complexity-Wallace-Multipliers/wiki/6.-Cpp-functional-simulator#creating-your-own-evaluator). The new files you will need are:
+
+> * evaluatorX.cpp similar to [evaluator16.cpp](https://github.com/jrizxos/Approximate-Reduced-Complexity-Wallace-Multipliers/blob/main/cppsim/evaluator16.cpp) but alter the function evaluate_MAE_16x16(uint8_t* vars) to evaluate your own function calling the ARCWM function for the multiplication size you want.
+> * evaluatorX.h similar to [evaluator8.h](https://github.com/jrizxos/Approximate-Reduced-Complexity-Wallace-Multipliers/blob/main/cppsim/evaluator8.h) but alter the VAR_NUM_X TEST_INP_X.
+
 ## Generating new test input vectors for evaluator:
+
 Modify \code generation tools\input_gen.py accordingly, then run:
 ```
 cd code\ generation\ tools 
